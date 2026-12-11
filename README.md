@@ -74,14 +74,6 @@ t = np.linspace(-0.1, 0.1, 10000)
 kernel = h_norm(t, f0, df_L, df_R)
 ```
 
-### C++
-```cpp
-#include "constant_q_hann_kernel.h"
-
-// Generate kernel for A4 at 48 kHz sample rate
-auto kernel = generate_kernel(440.0, 48000.0, 8192);
-```
-
 ## Visualization
 
 ### Time Domain (A4 = 440 Hz)
