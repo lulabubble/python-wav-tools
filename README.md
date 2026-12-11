@@ -115,3 +115,72 @@ python constant_q_hann_kernel.py
 ```
 
 All tests pass with the following output:
+```
+============================================================
+KERNEL h(t) CORRECTNESS TESTS
+NumPy version: 2.4.4
+============================================================
+
+[Test 1] h_norm(0) = 1.000000+0.000000j
+✓ Passed
+
+[Test 2] Comparison with direct numerical integration
+  t=1.0ms: |I_R(num) - I_R(form)| / |I_R| = 2.74e-10
+  t=5.0ms: |I_R(num) - I_R(form)| / |I_R| = 1.39e-09
+  t=10.0ms: |I_R(num) - I_R(form)| / |I_R| = 2.90e-09
+  t=20.0ms: |I_R(num) - I_R(form)| / |I_R| = 6.91e-09
+✓ Passed (error < 1e-6)
+
+[Test 3] Symmetry check for df_L = df_R
+  Max evenness deviation of Re[h(t)]: 1.98e-14
+  Max oddness deviation of Im[h(t)]: 1.90e-14
+✓ Passed
+
+[Test 4] Frequency response validation via direct DFT summation
+  f = 427.7 Hz: |DFT - Analytical| = 8.80e-08
+  f = 440.0 Hz: |DFT - Analytical| = 5.88e-08
+  f = 453.1 Hz: |DFT - Analytical| = 9.41e-08
+✓ Passed (error < 1e-3)
+
+[Test 5] COLA property check
+  Max deviation from COLA (H1+H2=1): 8.88e-16
+✓ Passed
+
+[Test 6] Parseval's theorem check
+  E_time = 0.029493
+  E_freq = 0.029493
+  Relative error: 3.53e-16
+✓ Passed
+
+[Test 7] Side-lobe decay check
+  Decay rate: ~1/t^3.50
+✓ Passed
+
+[Test 8] Envelope zero check (symmetric case)
+  Expected first zero: 40.00 ms
+  Actual first zero: 40.00 ms
+  Relative error: 1.73e-16
+✓ Passed
+
+[Test 9] Hermitian symmetry check
+  Max Hermitian symmetry error: 0.00e+00
+✓ Passed
+
+[Test 10] Constant-Q scaling check
+  A2 (110 Hz): -3dB width = 9.09 ms
+  A3 (220 Hz): -3dB width = 4.55 ms, ratio to prev = 2.00
+  A4 (440 Hz): -3dB width = 2.27 ms, ratio to prev = 2.00
+  A5 (880 Hz): -3dB width = 1.14 ms, ratio to prev = 2.00
+  A6 (1760 Hz): -3dB width = 0.57 ms, ratio to prev = 2.00
+✓ Passed (Q ≈ const, width halves per octave)
+
+============================================================
+ALL 10 TESTS PASSED SUCCESSFULLY
+============================================================
+
+Generating plots...
+✓ Saved: kernel_A4.png
+✓ Saved: kernel_spectrum.png
+
+Done!
+```
